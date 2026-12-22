@@ -1,0 +1,36 @@
+# Reference & Training Audio Clip Sources
+# - `clips`: Legacy single-clip zero-shot config used by prepare_samples.py (keep <= 11.2s).
+# - `pundits`: Multi-URL, multi-segment config used by prepare_dataset.py for
+#   combining audio, splitting into 11s chunks, Whisper transcription, and GPU training.
+
+clips:
+  Thierry:
+    url: "https://youtube.com/shorts/uxNMif4BXGc"
+    start_time: "00:00:10"
+    end_time: "00:00:25"
+    output_name: "thierry.wav"
+
+  Roy:
+    url: "https://youtu.be/y--F2KBtebk?t=10"
+    start_time: "00:00:10"
+    end_time: "00:00:40"
+    output_name: "roy.wav"
+
+pundits:
+  Thierry:
+    sources:
+      - local_dir: "samples/thierry_raw"
+      - url: "https://youtube.com/shorts/uxNMif4BXGc"
+        segments:
+          - { start_time: "00:00:10", end_time: "00:00:25" }
+      # Add more YouTube URLs or segments for Thierry Henry below:
+      # - url: "https://www.youtube.com/watch?v=VIDEO_ID"
+      #   segments:
+      #     - { start_time: "00:02:10", end_time: "00:05:40" }
+      #     - { start_time: "00:12:00", end_time: "00:18:30" }
+
+  Roy:
+    sources:
+      - url: "https://youtu.be/y--F2KBtebk?t=10"
+        segments:
+          - { start_time: "00:00:10", end_time: "00:00:40" }

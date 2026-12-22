@@ -1,0 +1,19 @@
+# Virtual environments & Python caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Secrets
+.env
+
+# Generated datasets, model checkpoints, and audio outputs
+datasets/
+checkpoints/
+output/
+.gradio/
+
+# OS / editor artifacts
+.DS_Store
+Thumbs.db
