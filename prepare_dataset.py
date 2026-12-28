@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -70,15 +71,17 @@ def _extract_segment(
 def _download_audio(url: str, dest_dir: Path, idx: int, yt_dlp_bin: str) -> Path:
     """Download best audio once for a YouTube URL."""
     out_template = str(dest_dir / f"src_{idx:03d}.%(ext)s")
-    cmd = [
-        yt_dlp_bin,
+    cmd = [yt_dlp_bin]
+    if shutil.which("node"):
+        cmd.extend(["--js-runtimes", "node", "--remote-components", "ejs:github"])
+    cmd.extend([
         "-f",
         "bestaudio/best",
         "--no-playlist",
         "-o",
         out_template,
         url,
-    ]
+    ])
     subprocess.run(cmd, check=True)
     matches = list(dest_dir.glob(f"src_{idx:03d}.*"))
     if not matches:

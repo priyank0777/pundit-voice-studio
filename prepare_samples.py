@@ -86,15 +86,17 @@ def process_clip(name: str, cfg: dict, output_dir: Path, yt_dlp_bin: str = "yt-d
 
     with tempfile.TemporaryDirectory() as tmp_dir:
         tmp_template = str(Path(tmp_dir) / "source.%(ext)s")
-        yt_cmd = [
-            yt_dlp_bin,
+        yt_cmd = [yt_dlp_bin]
+        if shutil.which("node"):
+            yt_cmd.extend(["--js-runtimes", "node", "--remote-components", "ejs:github"])
+        yt_cmd.extend([
             "-f",
             "bestaudio/best",
             "--no-playlist",
             "-o",
             tmp_template,
             url,
-        ]
+        ])
         print(f"[{name}] Downloading audio from {url}...")
         subprocess.run(yt_cmd, check=True)
 
