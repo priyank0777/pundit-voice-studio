@@ -61,6 +61,12 @@ def build_parser() -> argparse.ArgumentParser:
         default=DEFAULT_MODEL,
         help=f"Gemini model ID for script generation (default: {DEFAULT_MODEL}).",
     )
+    parser.add_argument(
+        "--speed",
+        type=float,
+        default=0.92,
+        help="Speaking speed multiplier for F5-TTS (default: 0.92).",
+    )
     return parser
 
 
@@ -93,6 +99,7 @@ def main() -> int:
         synthesize_debate(
             pundits_path=args.pundits,
             script_path=args.script,
+            speed=args.speed,
         )
     except Exception as exc:
         print(f"Error: {exc}", file=sys.stderr)
