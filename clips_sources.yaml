@@ -23,11 +23,22 @@ pundits:
       - url: "https://youtube.com/shorts/uxNMif4BXGc"
         segments:
           - { start_time: "00:00:10", end_time: "00:00:25" }
-      # Add more YouTube URLs or segments for Thierry Henry below:
-      # - url: "https://www.youtube.com/watch?v=VIDEO_ID"
-      #   segments:
-      #     - { start_time: "00:02:10", end_time: "00:05:40" }
-      #     - { start_time: "00:12:00", end_time: "00:18:30" }
+      - url: "https://youtu.be/yG7eF68qWhk?si=_gAUmmnALXS7-dmV"
+        segments:
+          - { start_time: "00:00:29", end_time: "00:02:08" }
+          - { start_time: "00:02:22", end_time: "00:03:19" }
+          - { start_time: "00:03:56", end_time: "00:05:09" }
+      - url: "https://youtu.be/YRk3wVJp8gI?si=9iqQeSFcxY_SmdZ1"
+        segments:
+          - { start_time: "00:00:05", end_time: "00:00:55" }
+          - { start_time: "00:01:14", end_time: "00:02:35" }
+      - url: "https://youtu.be/hrjTLhBzTu4?si=TnR9twW704ewl4YR"
+        segments:
+          - { start_time: "00:00:50", end_time: "00:01:16" }
+          - { start_time: "00:02:34", end_time: "00:03:29" }
+          - { start_time: "00:03:05", end_time: "00:04:30" }
+          - { start_time: "00:09:24", end_time: "00:10:10" }
+          - { start_time: "00:10:13", end_time: "00:11:50" }
 
   Roy:
     sources:
