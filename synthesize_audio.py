@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -14,6 +15,31 @@ from pydub import AudioSegment
 
 INTERRUPT_OVERLAP_MS = 350
 PLACEHOLDER_PREFIX = "REPLACE_WITH_"
+
+# Fused English-orthography respellings (no hyphens, which cause syllable breaks in F5-TTS).
+PRONUNCIATION_MAP: tuple[tuple[str, str], ...] = (
+    (r"\bThierry\s+Henry\b", "Tieree Onree"),
+    (r"\bThierry\b", "Tieree"),
+    (r"\bZlatan\s+Ibrahimovi[cć]\b", "Zlatan Eebrahimovitch"),
+    (r"\bIbrahimovi[cć]\b", "Eebrahimovitch"),
+    (r"\bRoy\s+Keane\b", "Roy Keen"),
+    (r"\bMike\s+Maignan\b", "Mike Menyon"),
+    (r"\bMaignan\b", "Menyon"),
+    (r"\bManuel\s+Neuer\b", "Manuel Noyer"),
+    (r"\bNeuer\b", "Noyer"),
+    (r"\bPetr\s+[CČ]ech\b", "Petter Check"),
+    (r"\bBusquets\b", "Boosketts"),
+    (r"\bPirlo\b", "Peerlo"),
+    (r"\bGattuso\b", "Gatooso"),
+)
+
+
+def preprocess_tts_text(text: str) -> str:
+    """Normalize dashes and apply fused phonetic respellings for F5-TTS."""
+    cleaned = text.strip().replace("—", ", ").replace("–", ", ")
+    for pattern, replacement in PRONUNCIATION_MAP:
+        cleaned = re.sub(pattern, replacement, cleaned, flags=re.IGNORECASE)
+    return re.sub(r"\s+", " ", cleaned).strip()
 DEFAULT_TARGET_DBFS = -17.0
 PEAK_LIMIT_THRESHOLD_DBFS = -1.0
 PEAK_LIMIT_CEILING_DBFS = -0.3
@@ -257,7 +283,7 @@ def synthesize_debate(
         tts.infer(
             ref_file=str(cfg["voice_sample"]),
             ref_text=str(cfg["ref_text"]).strip(),
-            gen_text=str(turn["text"]).strip(),
+            gen_text=preprocess_tts_text(str(turn["text"])),
             file_wave=str(line_path),
             speed=speed,
         )
@@ -290,7 +316,7 @@ def synthesize_quick_test(
         tts.infer(
             ref_file=str(cfg["voice_sample"]),
             ref_text=str(cfg["ref_text"]).strip(),
-            gen_text=text.strip(),
+            gen_text=preprocess_tts_text(text),
             file_wave=str(out_path),
         )
         apply_pundit_loudness(out_path, cfg)

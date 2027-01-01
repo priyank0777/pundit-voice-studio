@@ -18,6 +18,7 @@ from synthesize_audio import (
     _get_tts_for_speaker,
     apply_pundit_loudness,
     load_pundits,
+    preprocess_tts_text,
     stitch_turns,
     validate_speakers,
 )
@@ -53,7 +54,7 @@ def _synthesize_turns_on_gpu(turns: list[dict]) -> str:
         tts.infer(
             ref_file=str(cfg["voice_sample"]),
             ref_text=str(cfg["ref_text"]).strip(),
-            gen_text=str(turn["text"]).strip(),
+            gen_text=preprocess_tts_text(str(turn["text"])),
             file_wave=str(line_path),
             speed=0.96,
         )
@@ -78,7 +79,7 @@ def _synthesize_single_line_on_gpu(text: str, speaker: str) -> str:
     tts.infer(
         ref_file=str(cfg["voice_sample"]),
         ref_text=str(cfg["ref_text"]).strip(),
-        gen_text=text.strip(),
+        gen_text=preprocess_tts_text(text),
         file_wave=str(out_path),
         speed=0.96,
     )
