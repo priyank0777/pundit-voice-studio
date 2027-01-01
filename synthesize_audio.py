@@ -280,12 +280,13 @@ def synthesize_debate(
         line_path = lines_dir / f"{idx:03d}_{speaker.lower()}.wav"
         print(f"[{idx}/{len(turns)}] Synthesizing {speaker}: {turn['text']}")
 
+        turn_speed = speed * float(cfg.get("speed_scale", 1.0))
         tts.infer(
             ref_file=str(cfg["voice_sample"]),
             ref_text=str(cfg["ref_text"]).strip(),
             gen_text=preprocess_tts_text(str(turn["text"])),
             file_wave=str(line_path),
-            speed=speed,
+            speed=turn_speed,
         )
         apply_pundit_loudness(line_path, cfg)
         line_paths.append(line_path)
@@ -318,6 +319,7 @@ def synthesize_quick_test(
             ref_text=str(cfg["ref_text"]).strip(),
             gen_text=preprocess_tts_text(text),
             file_wave=str(out_path),
+            speed=float(cfg.get("speed_scale", 1.0)),
         )
         apply_pundit_loudness(out_path, cfg)
         saved_paths.append(out_path)

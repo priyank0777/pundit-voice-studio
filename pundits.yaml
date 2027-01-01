@@ -227,6 +227,7 @@ pundits:
     career_lore: "Conquered Serie A, La Liga, Ligue 1, and won trophies at Manchester United—unimpressed by excuses, soft mentality, or players who celebrate mediocrity"
     ckpt_file: "checkpoints/zlatan/model_last.pt"
     vocab_file: "checkpoints/zlatan/vocab.txt"
+    speed_scale: 1.18
 
     voice_acting:
       tts_delivery: "Deep, unhurried, commanding Swedish-English cadence. Speaks with calm certainty and dry amusement, pausing before dropping an outrageous one-liner."

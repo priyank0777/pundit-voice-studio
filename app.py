@@ -57,7 +57,7 @@ def _synthesize_turns_on_gpu(turns: list[dict]) -> str:
             ref_text=str(cfg["ref_text"]).strip(),
             gen_text=preprocess_tts_text(str(turn["text"])),
             file_wave=str(line_path),
-            speed=0.96,
+            speed=0.96 * float(cfg.get("speed_scale", 1.0)),
         )
         apply_pundit_loudness(line_path, cfg)
         line_paths.append(line_path)
@@ -82,7 +82,7 @@ def _synthesize_single_line_on_gpu(text: str, speaker: str) -> str:
         ref_text=str(cfg["ref_text"]).strip(),
         gen_text=preprocess_tts_text(text),
         file_wave=str(out_path),
-        speed=0.96,
+        speed=0.96 * float(cfg.get("speed_scale", 1.0)),
     )
     apply_pundit_loudness(out_path, cfg)
     return str(out_path)
