@@ -76,3 +76,37 @@ pundits:
           - { start_time: "00:15:56", end_time: "00:18:05" }
           - { start_time: "00:34:54", end_time: "00:36:04" }
           - { start_time: "00:36:14", end_time: "00:36:56" }
+      - url: "https://www.youtube.com/watch?v=WCnpDx6v0NA" # ~4m 37s
+        segments:
+          - { start_time: "00:00:00", end_time: "00:00:13" }
+          - { start_time: "00:00:19", end_time: "00:00:26" }
+          - { start_time: "00:00:48", end_time: "00:01:02" }
+          - { start_time: "00:01:36", end_time: "00:02:08" }
+          - { start_time: "00:02:13", end_time: "00:02:27" }
+          - { start_time: "00:02:44", end_time: "00:02:56" }
+          - { start_time: "00:03:11", end_time: "00:03:36" }
+          - { start_time: "00:04:12", end_time: "00:04:39" }
+          - { start_time: "00:04:40", end_time: "00:05:27" }
+          - { start_time: "00:05:38", end_time: "00:06:00" }
+          - { start_time: "00:06:06", end_time: "00:06:22" }
+          - { start_time: "00:06:38", end_time: "00:06:53" }
+          - { start_time: "00:06:58", end_time: "00:07:12" }
+          - { start_time: "00:07:29", end_time: "00:07:51" }
+          - { start_time: "00:07:59", end_time: "00:08:27" }
+      - url: "https://www.youtube.com/watch?v=4o1eF7NmFcA" # ~6m 44s
+        segments:
+          - { start_time: "00:00:00", end_time: "00:00:57" }
+          - { start_time: "00:01:19", end_time: "00:02:01" }
+          - { start_time: "00:02:24", end_time: "00:03:03" }
+          - { start_time: "00:03:06", end_time: "00:03:59" }
+          - { start_time: "00:04:33", end_time: "00:05:02" }
+          - { start_time: "00:05:13", end_time: "00:05:33" }
+          - { start_time: "00:05:45", end_time: "00:06:19" }
+          - { start_time: "00:06:29", end_time: "00:06:50" }
+          - { start_time: "00:07:14", end_time: "00:07:45" }
+          - { start_time: "00:07:54", end_time: "00:08:49" }
+          - { start_time: "00:08:54", end_time: "00:09:20" }
+          - { start_time: "00:09:26", end_time: "00:09:44" }
+          - { start_time: "00:09:50", end_time: "00:10:48" }
+          - { start_time: "00:10:56", end_time: "00:11:59" }
+          - { start_time: "00:15:10", end_time: "00:16:12" }
