@@ -70,8 +70,8 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--speed",
         type=float,
-        default=0.92,
-        help="Speaking speed multiplier for F5-TTS (default: 0.92).",
+        default=0.96,
+        help="Speaking speed multiplier for F5-TTS (default: 0.96).",
     )
     return parser
 

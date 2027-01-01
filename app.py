@@ -55,7 +55,7 @@ def _synthesize_turns_on_gpu(turns: list[dict]) -> str:
             ref_text=str(cfg["ref_text"]).strip(),
             gen_text=str(turn["text"]).strip(),
             file_wave=str(line_path),
-            speed=0.92,
+            speed=0.96,
         )
         apply_pundit_loudness(line_path, cfg)
         line_paths.append(line_path)
@@ -80,7 +80,7 @@ def _synthesize_single_line_on_gpu(text: str, speaker: str) -> str:
         ref_text=str(cfg["ref_text"]).strip(),
         gen_text=text.strip(),
         file_wave=str(out_path),
-        speed=0.92,
+        speed=0.96,
     )
     apply_pundit_loudness(out_path, cfg)
     return str(out_path)
@@ -126,7 +126,7 @@ pundit_keys = list(load_pundits(PUNDITS_PATH).keys())
 
 with gr.Blocks(title="Pundit Voice Studio") as demo:
     gr.Markdown(
-        "# 🎙️ Pundit Voice Studio (Thierry Henry vs Roy Keane)\n"
+        "# 🎙️ Pundit Voice Studio (Kate Abdo, Thierry Henry & Roy Keane)\n"
         "Generate a live football studio debate script with **Gemini** and "
         "synthesize cloned voices with **F5-TTS**."
     )
