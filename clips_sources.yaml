@@ -22,6 +22,12 @@ clips:
     end_time: "00:01:41"
     output_name: "kate.wav"
 
+  Zlatan:
+    url: "https://www.youtube.com/watch?v=CFIhKLxhaY4"
+    start_time: "00:01:28"
+    end_time: "00:01:39"
+    output_name: "zlatan.wav"
+
 pundits:
   Thierry:
     sources:
@@ -110,3 +116,24 @@ pundits:
           - { start_time: "00:09:50", end_time: "00:10:48" }
           - { start_time: "00:10:56", end_time: "00:11:59" }
           - { start_time: "00:15:10", end_time: "00:16:12" }
+
+  Zlatan:
+    sources:
+      - url: "https://www.youtube.com/watch?v=CFIhKLxhaY4" # ~6m 48s
+        segments:
+          - { start_time: "00:00:21", end_time: "00:00:41" }
+          - { start_time: "00:00:54", end_time: "00:01:18" }
+          - { start_time: "00:01:28", end_time: "00:01:55" }
+          - { start_time: "00:02:09", end_time: "00:03:06" }
+          - { start_time: "00:03:18", end_time: "00:04:18" }
+          - { start_time: "00:04:43", end_time: "00:05:48" }
+          - { start_time: "00:05:55", end_time: "00:06:24" }
+          - { start_time: "00:06:35", end_time: "00:07:19" }
+          - { start_time: "00:07:31", end_time: "00:08:25" }
+      - url: "https://www.youtube.com/watch?v=-CUZzVw2s9k" # ~4m 34s
+        segments:
+          - { start_time: "00:01:07", end_time: "00:02:05" }
+          - { start_time: "00:03:27", end_time: "00:04:37" }
+          - { start_time: "00:04:40", end_time: "00:04:55" }
+          - { start_time: "00:05:17", end_time: "00:06:13" }
+          - { start_time: "00:06:38", end_time: "00:07:38" }
