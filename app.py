@@ -127,7 +127,7 @@ pundit_keys = list(load_pundits(PUNDITS_PATH).keys())
 
 with gr.Blocks(title="Pundit Voice Studio") as demo:
     gr.Markdown(
-        "# 🎙️ Pundit Voice Studio (Kate Abdo, Thierry Henry & Roy Keane)\n"
+        "# 🎙️ Pundit Voice Studio (Kate Abdo, Thierry Henry, Roy Keane & Zlatan Ibrahimovic)\n"
         "Generate a live football studio debate script with **Gemini** and "
         "synthesize cloned voices with **F5-TTS**."
     )
