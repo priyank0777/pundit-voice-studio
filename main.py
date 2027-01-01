@@ -56,6 +56,12 @@ def build_parser() -> argparse.ArgumentParser:
         help="Path to debate script JSON (default: output/script.json).",
     )
     parser.add_argument(
+        "--output",
+        type=Path,
+        default=Path("output/henry_keane_debate.mp3"),
+        help="Path to final stitched MP3 (default: output/henry_keane_debate.mp3).",
+    )
+    parser.add_argument(
         "--model",
         type=str,
         default=DEFAULT_MODEL,
@@ -99,6 +105,7 @@ def main() -> int:
         synthesize_debate(
             pundits_path=args.pundits,
             script_path=args.script,
+            output_mp3=args.output,
             speed=args.speed,
         )
     except Exception as exc:
