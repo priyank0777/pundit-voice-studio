@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import os
 import tempfile
 from pathlib import Path
@@ -87,6 +88,14 @@ def _synthesize_single_line_on_gpu(text: str, speaker: str) -> str:
     return str(out_path)
 
 
+def _format_transcript_md(turns: list[dict]) -> str:
+    """Format debate turns as readable Markdown."""
+    return "\n\n".join(
+        f"**{t['speaker']}**{' *(interrupts)*' if t.get('interrupt') else ''}: {t['text']}"
+        for t in turns
+    )
+
+
 def run_debate(topic: str, num_turns: int, model: str) -> tuple[str | None, str]:
     """Generate a debate script with Gemini and synthesize audio with F5-TTS."""
     topic = (topic or "").strip()
@@ -108,11 +117,30 @@ def run_debate(topic: str, num_turns: int, model: str) -> tuple[str | None, str]
         )
 
     mp3_path = _synthesize_turns_on_gpu(turns)
-    transcript_md = "\n\n".join(
-        f"**{t['speaker']}**{' *(interrupts)*' if t.get('interrupt') else ''}: {t['text']}"
-        for t in turns
-    )
-    return mp3_path, transcript_md
+    return mp3_path, _format_transcript_md(turns)
+
+
+def synthesize_script(script_json: str) -> tuple[str | None, str]:
+    """Synthesize a pre-written JSON script directly on GPU without calling Gemini."""
+    raw = (script_json or "").strip()
+    if not raw:
+        raise gr.Error("Please provide a non-empty JSON script.")
+    try:
+        data = json.loads(raw)
+    except json.JSONDecodeError as exc:
+        raise gr.Error(f"Invalid JSON: {exc}") from exc
+
+    if isinstance(data, dict) and "turns" in data:
+        data = data["turns"]
+    if not isinstance(data, list) or not data:
+        raise gr.Error("Script JSON must be a non-empty list of turn objects (or {'turns': [...]}).")
+
+    for idx, turn in enumerate(data, start=1):
+        if not isinstance(turn, dict) or not turn.get("speaker") or not turn.get("text"):
+            raise gr.Error(f"Turn {idx} must be an object with non-empty 'speaker' and 'text'.")
+
+    mp3_path = _synthesize_turns_on_gpu(data)
+    return mp3_path, _format_transcript_md(data)
 
 
 def run_quick_line(text: str, speaker: str) -> str:
@@ -178,6 +206,23 @@ with gr.Blocks(title="Pundit Voice Studio") as demo:
             fn=run_quick_line,
             inputs=[test_text, test_speaker],
             outputs=[test_audio],
+        )
+
+    with gr.Tab("Synthesize Custom Script (API / Bot)"):
+        script_input = gr.Textbox(
+            label="Script JSON (list of turns or {'turns': [...]})",
+            lines=10,
+            value='[{"speaker": "Kate", "text": "Welcome back to the studio.", "pause_after_ms": 400, "interrupt": false}]',
+        )
+        synth_btn = gr.Button("Synthesize Script JSON", variant="primary")
+        custom_audio = gr.Audio(label="Synthesized Debate (MP3)", type="filepath")
+        custom_transcript = gr.Markdown(label="Script Preview")
+
+        synth_btn.click(
+            fn=synthesize_script,
+            inputs=[script_input],
+            outputs=[custom_audio, custom_transcript],
+            api_name="synthesize_script",
         )
 
 if __name__ == "__main__":
